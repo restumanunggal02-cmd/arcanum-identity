@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arcanum | Digital Identity</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080808;color:#eee;
+ font-family:Arial,sans-serif;
+ padding:25px 16px;
+}
+.container{max-width:430px;margin:auto}
+.header{text-align:center;margin:25px 0 30px}
+.logo{font-size:12px;letter-spacing:7px;color:#aaa}
+h1{font-size:30px;letter-spacing:5px;margin:12px 0}
+.sub{color:#888;font-size:11px;letter-spacing:3px}
+.card{
+ background:linear-gradient(145deg,#202020,#090909);
+ border:1px solid #444;border-radius:17px;
+ padding:25px;margin-bottom:18px;
+ box-shadow:0 10px 35px #000;
+}
+.label{font-size:10px;color:#999;letter-spacing:3px}
+.name{font-size:26px;margin:12px 0}
+.line{height:1px;background:#444;margin:20px 0}
+.info{display:flex;justify-content:space-between;
+ padding:11px 0;border-bottom:1px solid #292929;
+ font-size:13px;gap:12px}
+.info span:first-child{color:#888}
+.info span:last-child{text-align:right}
+.qr-area{
+ background:white;padding:14px;border-radius:12px;
+ width:max-content;margin:20px auto;
+}
+.qr-area img{display:block}
+.qr-title{text-align:center;font-size:12px;letter-spacing:3px}
+.center{text-align:center}
+small{color:#888}
+button{
+ width:100%;padding:14px;background:#ddd;
+ border:0;border-radius:7px;font-weight:bold;
+ margin-top:10px;cursor:pointer;
+}
+input{
+ width:100%;padding:12px;margin:7px 0 15px;
+ background:#191919;color:white;
+ border:1px solid #555;border-radius:6px;
+}
+footer{text-align:center;color:#666;font-size:10px;
+ letter-spacing:2px;padding:25px}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header class="header">
+ <div class="logo">A R C A N U M</div>
+ <h1>IDENTITY</h1>
+ <div class="sub">DIGITAL MEMBER PROFILE</div>
+</header>
+
+<section class="card">
+ <div class="label">PERSONAL IDENTITY</div>
+ <div class="name" id="name"></div>
+ <div class="label">ORGANIZATION MEMBER</div>
+ <div class="line"></div>
+
+ <div class="info"><span>Organization</span><span id="org"></span></div>
+ <div class="info"><span>Position</span><span id="role"></span></div>
+ <div class="info"><span>Hobby</span><span id="hobby"></span></div>
+
+ <div class="line"></div>
+ <div class="center">
+  <small>IDENTITY STATUS</small>
+  <p>● ACTIVE MEMBER</p>
+ </div>
+</section>
+
+<section class="card">
+ <div class="qr-title">DIGITAL PROFILE QR</div>
+ <div class="qr-area"><div id="profileQR"></div></div>
+ <p class="center"><small>SCAN TO VIEW PROFILE</small></p>
+</section>
+
+<section class="card">
+ <div class="qr-title">TEXT IDENTITY QR</div>
+ <div class="qr-area"><div id="textQR"></div></div>
+ <p class="center"><small>SCAN TO READ IDENTITY</small></p>
+</section>
+
+<section class="card">
+ <div class="label">PRIVATE INFORMATION</div>
+ <p style="font-size:13px;color:#999">
+ Private data is not included in either public QR code.
+ </p>
+</section>
+
+<section class="card">
+ <div class="label">PROFILE SETTINGS</div>
+ <p><small>Edit the PROFILE section in the website source code to update your public identity.</small></p>
+</section>
+
+<footer>
+ ARCANUM IDENTITY SYSTEM<br><br>
+ PERSONAL DIGITAL CARD
+</footer>
+
+</div>
+
+<script>
+// =================================
+// EDIT IDENTITAS DI BAGIAN INI
+// =================================
+const PROFILE = {
+ name: "YOUR NAME",
+ organization: "YOUR ORGANIZATION",
+ position: "YOUR POSITION",
+ hobby: "YOUR HOBBY"
+};
+
+// Tampilkan identitas
+document.getElementById("name").textContent=PROFILE.name;
+document.getElementById("org").textContent=PROFILE.organization;
+document.getElementById("role").textContent=PROFILE.position;
+document.getElementById("hobby").textContent=PROFILE.hobby;
+
+// QR PERTAMA: ALAMAT WEBSITE
+const profileURL=window.location.href.split("#")[0];
+
+new QRCode(document.getElementById("profileQR"),{
+ text:profileURL,
+ width:180,
+ height:180,
+ correctLevel:QRCode.CorrectLevel.H
+});
+
+// QR KEDUA: IDENTITAS LANGSUNG
+const identityText=[
+ "ARCANUM DIGITAL IDENTITY",
+ "Name: "+PROFILE.name,
+ "Organization: "+PROFILE.organization,
+ "Position: "+PROFILE.position,
+ "Hobby: "+PROFILE.hobby
+].join("\n");
+
+new QRCode(document.getElementById("textQR"),{
+ text:identityText,
+ width:180,
+ height:180,
+ correctLevel:QRCode.CorrectLevel.H
+});
+</script>
+</body>
+</html>
